@@ -1,0 +1,24 @@
+# Черный список IP-адресов и устройств
+# Формат: ip:192.168.1.100
+# Формат: device:user-agent-string
+
+# Примеры заблокированных IP
+ip:185.220.101.1
+ip:185.220.101.2
+ip:185.220.101.3
+
+# Примеры заблокированных user-agents
+device:python-requests/2.28.1
+device:Go-http-client/1.1
+device:curl/7.68.0
+device:wget/1.20.3
+
+# Подозрительные сканеры
+device:masscan/1.0
+device:zgrab/0.x
+device:Wfuzz/3.1.0
+
+# Боты
+device:BLEXBot/1.0
+device:SemrushBot/7
+device:AhrefsBot/7.0

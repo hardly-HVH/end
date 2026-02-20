@@ -1,0 +1,40 @@
+[Unit]
+Description=Smile Party Bot Service
+After=network.target postgresql.service redis-server.service
+Wants=postgresql.service redis-server.service
+Requires=postgresql.service redis-server.service
+
+[Service]
+Type=simple
+User=smilebot
+Group=smilebot
+WorkingDirectory=/opt/smile_party_bot
+Environment="PATH=/opt/smile_party_bot/venv/bin"
+EnvironmentFile=/opt/smile_party_bot/.env
+ExecStart=/opt/smile_party_bot/venv/bin/python3 /opt/smile_party_bot/smile_party_bot.py
+ExecReload=/bin/kill -HUP $MAINPID
+ExecStop=/bin/kill -TERM $MAINPID
+Restart=always
+RestartSec=10
+StandardOutput=append:/opt/smile_party_bot/logs/service.log
+StandardError=append:/opt/smile_party_bot/logs/service.error.log
+SyslogIdentifier=smile-party-bot
+
+# Безопасность
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/smile_party_bot/logs /opt/smile_party_bot/qr_cache /opt/smile_party_bot/backups
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictRealtime=true
+
+# Лимиты
+LimitNOFILE=65536
+LimitNPROC=65536
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,78 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: ${DB_NAME:-smile_party_bot}
+      POSTGRES_USER: ${DB_USER:-smile_user}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-smile_password}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backups:/backups
+    ports:
+      - "5432:5432"
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-smile_user}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - smile_network
+
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD:-}
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    restart: always
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - smile_network
+
+  bot:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_NAME: ${DB_NAME:-smile_party_bot}
+      DB_USER: ${DB_USER:-smile_user}
+      DB_PASSWORD: ${DB_PASSWORD:-smile_password}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+      BOT_TOKEN: ${BOT_TOKEN}
+      QR_SECRET_KEY: ${QR_SECRET_KEY}
+      ADMIN_IDS: ${ADMIN_IDS}
+      PROMOTER_IDS: ${PROMOTER_IDS}
+    volumes:
+      - ./logs:/app/logs
+      - ./qr_cache:/app/qr_cache
+      - ./backups:/app/backups
+      - ./logo.png:/app/logo.png
+      - ./blacklist.txt:/app/blacklist.txt
+    ports:
+      - "${PROMETHEUS_PORT:-8000}:8000"
+    restart: always
+    networks:
+      - smile_network
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  smile_network:
+    driver: bridge

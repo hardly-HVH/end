@@ -1,0 +1,82 @@
+# ============================================
+# ФАЙЛЫ, КОТОРЫЕ НЕ НУЖНО ЗАГРУЖАТЬ НА GITHUB
+# ============================================
+
+# Секреты и конфигурация
+.env
+*.key
+*.pem
+*.crt
+secrets/
+config/private/
+
+# Базы данных
+*.db
+*.sqlite
+*.sqlite3
+*.sql
+*.backup
+*.dump
+
+# Логи
+logs/
+*.log
+*.log.*
+
+# Кэш
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+qr_cache/
+.cache/
+*.cache
+
+# Бэкапы
+backups/
+*.backup
+*.sql.gz
+*.tar.gz
+
+# Локальные файлы
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Виртуальное окружение
+venv/
+env/
+.env/
+.venv/
+virtualenv/
+VENV/
+
+# Docker volumes
+/data/
+/postgres_data/
+/redis_data/
+
+# Собранные файлы
+dist/
+build/
+*.egg-info/
+
+# Секретные данные
+blacklist.txt  # если там реальные заблокированные IP
+*.pem
+*.key
+
+# Временные файлы
+tmp/
+temp/
+*.tmp
+*.temp
+
+# Тестовые файлы
+.coverage
+htmlcov/
+.pytest_cache/
